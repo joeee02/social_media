@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - Connect & Share</title>
+    <meta name="description" content="A premium social media platform for sharing updates, connecting, and following others.">
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Login / Auth Modal Backdrop -->
+    <div id="authOverlay" class="auth-overlay">
+        <div class="auth-modal glass-panel">
+            <h2>Welcome to Nexus</h2>
+            <p>Create your profile to join the network.</p>
+            <form id="authForm">
+                <div class="input-group">
+                    <label for="usernameInput">Username</label>
+                    <input type="text" id="usernameInput" placeholder="Choose a username" required>
+                </div>
+                <div class="input-group">
+                    <label for="fullNameInput">Full Name</label>
+                    <input type="text" id="fullNameInput" placeholder="e.g., Jane Doe" required>
+                </div>
+                <button type="submit" class="btn-primary" id="loginBtn">Create Profile & Enter</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container hidden" id="appContainer">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-hurricane"></i>
+                <span>Nexus</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active nav-tab" data-target="viewHome"><i class="fa-solid fa-house"></i> Home</li>
+                <li class="nav-tab" data-target="viewExplore"><i class="fa-solid fa-compass"></i> Explore</li>
+                <li class="nav-tab" data-target="viewNotifications"><i class="fa-solid fa-bell"></i> Notifications</li>
+                <li class="nav-tab" data-target="viewMessages"><i class="fa-solid fa-envelope"></i> Messages</li>
+                <li class="nav-tab" data-target="viewBookmarks"><i class="fa-solid fa-bookmark"></i> Bookmarks</li>
+                <li id="navProfileBtn"><i class="fa-solid fa-user"></i> Profile</li>
+            </ul>
+            <div class="current-user-card" id="currentUserCard">
+                <img src="https://ui-avatars.com/api/?name=User&background=6c5ce7&color=fff" alt="User Avatar" class="avatar" id="currentUserAvatar">
+                <div class="user-info">
+                    <h3 id="currentUserName">User Name</h3>
+                    <p id="currentUserHandle">@user</p>
+                </div>
+                <button class="icon-btn logout-btn" id="logoutBtn" title="Logout"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div id="viewHome" class="view-section">
+                <div class="main-header glass-panel">
+                    <h2>Home</h2>
+                </div>
+                
+                <div class="create-post glass-panel">
+                <div class="create-post-top">
+                    <img src="https://ui-avatars.com/api/?name=User&background=6c5ce7&color=fff" alt="User Avatar" class="avatar create-avatar">
+                    <textarea id="postContent" placeholder="What's happening?"></textarea>
+                </div>
+                <div class="create-post-actions">
+                    <div class="action-icons">
+                        <button class="icon-btn"><i class="fa-regular fa-image"></i></button>
+                        <button class="icon-btn"><i class="fa-solid fa-link"></i></button>
+                        <button class="icon-btn"><i class="fa-regular fa-face-smile"></i></button>
+                    </div>
+                    <button class="btn-primary pulse" id="postBtn">Post</button>
+                </div>
+            </div>
+
+                <div class="feed" id="feedContainer">
+                    <!-- Posts will be generated here by JS -->
+                </div>
+            </div>
+
+            <!-- Explore View -->
+            <div id="viewExplore" class="view-section hidden">
+                <div class="main-header glass-panel"><h2>Explore</h2></div>
+                <div class="glass-panel" style="padding: 4rem 2rem; text-align: center; color: var(--text-muted); margin-top: 1rem;">
+                    <i class="fa-solid fa-compass" style="font-size: 4rem; margin-bottom: 1.5rem; color: var(--accent);"></i>
+                    <h3 style="color: var(--text-primary); margin-bottom: 0.5rem; font-size: 1.5rem;">Discover</h3>
+                    <p>Find new creators, trending content, and explore topics tailored for you.</p>
+                </div>
+            </div>
+
+            <!-- Notifications View -->
+            <div id="viewNotifications" class="view-section hidden">
+                <div class="main-header glass-panel"><h2>Notifications</h2></div>
+                <div class="glass-panel" style="padding: 4rem 2rem; text-align: center; color: var(--text-muted); margin-top: 1rem;">
+                    <i class="fa-solid fa-bell" style="font-size: 4rem; margin-bottom: 1.5rem; color: var(--accent);"></i>
+                    <h3 style="color: var(--text-primary); margin-bottom: 0.5rem; font-size: 1.5rem;">All caught up!</h3>
+                    <p>You have no new notifications right now.</p>
+                </div>
+            </div>
+
+            <!-- Messages View -->
+            <div id="viewMessages" class="view-section hidden">
+                <div class="main-header glass-panel"><h2>Messages</h2></div>
+                <div class="glass-panel" style="padding: 4rem 2rem; text-align: center; color: var(--text-muted); margin-top: 1rem;">
+                    <i class="fa-solid fa-envelope" style="font-size: 4rem; margin-bottom: 1.5rem; color: var(--accent);"></i>
+                    <h3 style="color: var(--text-primary); margin-bottom: 0.5rem; font-size: 1.5rem;">Your Inbox</h3>
+                    <p>Get connected. Direct messages with your network will appear here.</p>
+                </div>
+            </div>
+
+            <!-- Bookmarks View -->
+            <div id="viewBookmarks" class="view-section hidden">
+                <div class="main-header glass-panel"><h2>Bookmarks</h2></div>
+                <div class="glass-panel" style="padding: 4rem 2rem; text-align: center; color: var(--text-muted); margin-top: 1rem;">
+                    <i class="fa-solid fa-bookmark" style="font-size: 4rem; margin-bottom: 1.5rem; color: var(--accent);"></i>
+                    <h3 style="color: var(--text-primary); margin-bottom: 0.5rem; font-size: 1.5rem;">Saved Posts</h3>
+                    <p>You haven't bookmarked anything yet. Save items to read them later.</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar (Suggestions & Trends) -->
+        <aside class="right-sidebar">
+            <div class="search-bar glass-panel">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search Nexus">
+            </div>
+
+            <div class="suggestions widget glass-panel">
+                <h3>Who to follow</h3>
+                <div class="suggestion-list" id="suggestionList">
+                    <!-- Suggestions generated by JS -->
+                </div>
+            </div>
+
+            <div class="trends widget glass-panel">
+                <h3>Trending globally</h3>
+                <div class="trend-item">
+                    <p class="trend-category">Technology · Trending</p>
+                    <h4>#AntigravityAI</h4>
+                    <p class="trend-posts">125K posts</p>
+                </div>
+                <div class="trend-item">
+                    <p class="trend-category">Design · Trending</p>
+                    <h4>#Glassmorphism</h4>
+                    <p class="trend-posts">40.2K posts</p>
+                </div>
+                <div class="trend-item">
+                    <p class="trend-category">Development · Trending</p>
+                    <h4>#WebDev</h4>
+                    <p class="trend-posts">90K posts</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- User Profile Modal -->
+    <div id="profileOverlay" class="auth-overlay hidden">
+        <div class="profile-modal glass-panel">
+            <button class="close-btn" id="closeProfileBtn"><i class="fa-solid fa-times"></i></button>
+            <div class="profile-header">
+                <div class="profile-cover"></div>
+                <img src="https://ui-avatars.com/api/?name=User" alt="Avatar" class="profile-avatar-large" id="modalProfileAvatar">
+            </div>
+            <div class="profile-details">
+                <h2 id="modalProfileName">User Name</h2>
+                <p class="handle" id="modalProfileHandle">@user</p>
+                <p class="bio">Exploring connection and beautifully designed interfaces.</p>
+                <div class="profile-stats">
+                    <div class="stat"><strong id="statFollowing">0</strong> Following</div>
+                    <div class="stat"><strong id="statFollowers">0</strong> Followers</div>
+                </div>
+            </div>
+            <div class="profile-tabs">
+                <div class="tab active">Posts</div>
+                <div class="tab">Likes</div>
+            </div>
+            <div class="profile-posts" id="profilePostsContainer">
+                <!-- Profile posts generated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
